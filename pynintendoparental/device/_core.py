@@ -23,6 +23,12 @@ from ._settings import DeviceSettingsMixin
 from ._times import DeviceTimesMixin
 
 
+def _sync_state(raw: dict) -> str:
+    """The sync marker of a device item; the v3 API dropped parentalControlSettingState."""
+    state = raw.get("parentalControlSettingState")
+    return state["updatedAt"] if state else ""
+
+
 class Device(
     DeviceSettingsMixin,
     DeviceParsingMixin,
@@ -192,7 +198,8 @@ class Device(
             # first refresh can come from self.extra without http request
             response = await self._api.async_get_account_device(device_id=self.device_id)
             self.extra = response["json"]["ownedDevice"]["device"]
-        status = self.extra["alarmSetting"]["visibility"]
+        # The v3 device no longer carries alarmSetting; alarms count unless Nintendo says they are hidden.
+        status = self.extra.get("alarmSetting", {}).get("visibility", str(AlarmSettingState.VISIBLE))
         self.alarms_enabled = status == str(AlarmSettingState.VISIBLE)
         _LOGGER.debug(
             "Cached alarms enabled to state %s for device %s",
@@ -334,7 +341,7 @@ class Device(
             parsed = Device(api)
             parsed.device_id = device["deviceId"]
             parsed.name = device["label"]
-            parsed.sync_state = device["parentalControlSettingState"]["updatedAt"]
+            parsed.sync_state = _sync_state(device)
             parsed.extra = device
             await parsed.update(now=now)
             devices.append(parsed)
@@ -351,6 +358,6 @@ class Device(
         parsed = Device(api)
         parsed.device_id = raw["deviceId"]
         parsed.name = raw["label"]
-        parsed.sync_state = raw["parentalControlSettingState"]["updatedAt"]
+        parsed.sync_state = _sync_state(raw)
         parsed.extra = raw
         return parsed

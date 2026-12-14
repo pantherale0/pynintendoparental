@@ -27,11 +27,11 @@ DAYS_OF_WEEK = [
 
 ENDPOINTS = {
     "get_account_devices": {
-        "url": "{BASE_URL}/v2/actions/user/fetchOwnedDevices",
+        "url": "{BASE_URL}/v3/actions/user/fetchOwnedDevices",
         "method": "GET",
     },
     "get_account_device": {
-        "url": "{BASE_URL}/v2/actions/user/fetchOwnedDevice?deviceId={DEVICE_ID}",
+        "url": "{BASE_URL}/v3/actions/user/fetchOwnedDevice?deviceId={DEVICE_ID}",
         "method": "GET",
     },
     "get_device_daily_summaries": {
@@ -43,7 +43,7 @@ ENDPOINTS = {
         "method": "GET",
     },
     "get_device_parental_control_setting": {
-        "url": "{BASE_URL}/v2/actions/parentalControlSetting/fetchParentalControlSetting?deviceId={DEVICE_ID}",
+        "url": "{BASE_URL}/v3/actions/parentalControlSetting/fetchParentalControlSetting?deviceId={DEVICE_ID}",
         "method": "GET",
     },
     "update_restriction_level": {
