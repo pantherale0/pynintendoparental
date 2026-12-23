@@ -198,10 +198,13 @@ async def device_from_dump(
     configure_mock_api_for_dump(mock_api, entry, dump_pcs, account_device)
     raw = {
         "deviceId": _dump_device_id(entry),
+        "device": {
+            "id": _dump_device_id(entry),
+            "platformGeneration": entry["generation"],
+        },
         "label": entry["name"],
-        "parentalControlSettingState": {"updatedAt": 0},
-        "platformGeneration": entry["generation"],
-        "alarmSetting": {"visibility": "VISIBLE"},
+        "parentalControlSettingStatus": "SYNCHRONIZED",
+        "primary": True,
     }
     device = Device.from_device_response(raw, mock_api)
     first_date = datetime.strptime(entry["daily_summaries"][0]["date"], "%Y-%m-%d").replace(

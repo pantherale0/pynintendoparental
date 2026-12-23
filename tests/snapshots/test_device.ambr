@@ -1312,18 +1312,8 @@
     ]),
     'device_id': '567D0B5EA9582FB7',
     'extra': dict({
-      'activated': True,
-      'alarmSetting': dict({
-        'invisibleUntil': 0,
-        'visibility': 'VISIBLE',
-      }),
-      'createdAt': 1644690103,
       'externalNickname': 'lauren11',
       'extraPlayingTime': None,
-      'firmwareVersion': dict({
-        'displayedVersion': '21.0.1',
-        'internalVersion': 1376257,
-      }),
       'iconUri': dict({
         'darkTheme': dict({
           'middle': 'https://wb.lp1.chameleon.srv.nintendo.net/img?pc=HAD&size=m&hmsDisplay=D8D8D8&theme=dark&hmsMain=323232&hmsSub=ffffff&hmsBezel=000000&hmsModel=0&lcMain=0ab9e6&lcSub=001e1e&rcMain=ff3c28&rcSub=1e0a0a',
@@ -1335,26 +1325,10 @@
         }),
       }),
       'id': '567D0B5EA9582FB7',
-      'language': None,
-      'lastOnlineCheckedAt': 1644690127,
-      'links': dict({
-        'pairingCode': dict({
-          'code': '5228',
-          'createdAt': 1644690103,
-          'expiresAt': 1644690128,
-        }),
-      }),
-      'notificationToken': 'T7v8I3X9o7R5U2l3',
       'platformGeneration': 'P00',
       'region': 'EUROPE',
       'serialNumber': '2583005768963',
-      'synchronizedParentalControlSetting': dict({
-        'synchronizedAt': 1764260259,
-        'synchronizedEtag': '2205768906795',
-      }),
       'synchronizedUnlockCode': '5857',
-      'timeZone': 'Europe/London',
-      'updatedAt': 1764668290,
     }),
     'extra_playing_time': None,
     'forced_termination_mode': False,
@@ -3315,6 +3289,9 @@
       'deviceId': '567D0B5EA9582FB7',
       'etag': '"7ed37dcd6e4aad33578c059e2de762512fcd59352189aa59e95f1e1fb7a82568"',
       'functionalRestrictionLevel': 'CHILDREN',
+      'lastUpdateFunctionalRestriction': None,
+      'lastUpdatePlayTimer': None,
+      'lastUpdateUnlockCode': None,
       'playTimerRegulations': dict({
         'dailyRegulations': dict({
           'bedtime': dict({
@@ -5134,7 +5111,7 @@
       ),
     }),
     'stats_update_failed': False,
-    'sync_state': 1762884750,
+    'sync_state': '',
     'timer_mode': dict({
     }),
     'today_disabled_time': 15,
