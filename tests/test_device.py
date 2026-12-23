@@ -49,8 +49,11 @@ async def test_device_parsing(device: Device, mock_api: Api, snapshot: SnapshotA
     mock_api.async_get_device_parental_control_setting.assert_called_once()
 
     test_device = copy.deepcopy(device)
-    assert test_device.last_sync is not None
-    assert test_device.last_sync == device.extra["synchronizedParentalControlSetting"]["synchronizedAt"]
+    assert test_device.sync_state == ""
+    assert test_device.last_sync is None
+    # Legacy payloads may still include the removed synchronization timestamp.
+    test_device.extra["synchronizedParentalControlSetting"] = {"synchronizedAt": 1764260259}
+    assert test_device.last_sync == 1764260259
     del test_device.extra["synchronizedParentalControlSetting"]["synchronizedAt"]
     assert test_device.last_sync is None
     del test_device.extra["synchronizedParentalControlSetting"]
@@ -437,6 +440,14 @@ async def test_set_functional_restriction_level(device: Device, mock_api: Api, p
         device.device_id,
         device.parental_control_settings,
     )
+
+
+async def test_serial_number(device: Device):
+    """Test that the serial_number property reflects the device payload."""
+    assert device.serial_number == "2583005768963"
+
+    device.extra.pop("serialNumber")
+    assert device.serial_number is None
 
 
 async def test_model_map(device: Device):

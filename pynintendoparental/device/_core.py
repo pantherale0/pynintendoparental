@@ -43,6 +43,7 @@ class Device(
     Attributes:
         device_id: Unique identifier for the device.
         name: User-friendly name/label for the device.
+        serial_number: Serial number of the console.
         model: Device model (e.g., "Switch", "Switch 2").
         limit_time: Daily playtime limit in minutes (-1 if no limit).
         extra_playing_time: Extra playing time in minutes, or -1 if unlimited (TO_INFINITY).
@@ -111,6 +112,15 @@ class Device(
             Platform generation code (e.g., "P00", "P01") or None if unknown.
         """
         return self.extra.get("platformGeneration", None)
+
+    @property
+    def serial_number(self) -> str | None:
+        """Return the device serial number.
+
+        Returns:
+            Console serial number, or None if unknown.
+        """
+        return self.extra.get("serialNumber", None)
 
     @property
     def last_sync(self) -> float | None:

@@ -8,14 +8,30 @@ from pynintendoparental.device import Device
 # object has no alarmSetting or firmwareVersion. Values are made up.
 V3_ITEM = {
     "deviceId": "DEVICE_ID",
-    "label": "Test Switch",
     "device": {
         "id": "DEVICE_ID",
-        "platformGeneration": "P00",
+        "region": "EUROPE",
         "serialNumber": "XAW00000000000",
-        "region": "EU",
+        "synchronizedUnlockCode": "0000",
+        "extraPlayingTime": None,
+        "platformGeneration": "P00",
+        "externalNickname": "Test Switch",
+        "iconUri": {
+            "lightTheme": {
+                "small": "https://example.invalid/icon/light/small",
+                "middle": "https://example.invalid/icon/light/middle",
+            },
+            "darkTheme": {
+                "small": "https://example.invalid/icon/dark/small",
+                "middle": "https://example.invalid/icon/dark/middle",
+            },
+        },
     },
+    "label": "Test Switch",
     "parentalControlSettingStatus": "SYNCHRONIZED",
+    "hasNewMonthlySummary": False,
+    "hasFirstDailySummary": False,
+    "createdAt": 1700000000,
     "primary": True,
 }
 
