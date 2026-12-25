@@ -73,12 +73,11 @@ class DeviceParsingMixin:
                 extended_minutes = time_to_minutes(extended_bedtime)
                 self.extra_playing_time = (extended_minutes - original_minutes) % 1440
                 self.bedtime_alarm = extended_bedtime
-            return
 
+        # inOneDay holds the total granted for the day, including grants that
+        # did not move bedtime, so it takes precedence when present.
         in_one_day = extra_playing_time_data.get("inOneDay")
         if in_one_day is not None and in_one_day.get("isInfinity"):
             self.extra_playing_time = -1
-        elif in_one_day is not None:
-            self.extra_playing_time = in_one_day.get("duration")
-        else:
-            self.extra_playing_time = None
+        elif in_one_day is not None and in_one_day.get("duration") is not None:
+            self.extra_playing_time = in_one_day["duration"]

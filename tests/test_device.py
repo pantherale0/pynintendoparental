@@ -843,6 +843,48 @@ async def test_parse_with_extra_playing_time_bedtime_midnight_wrap(device: Devic
     assert device.bedtime_alarm == time(hour=0, minute=15)
 
 
+async def test_parse_with_extra_playing_time_bedtime_and_in_one_day(device: Device, mock_api: Api, pcs: dict):
+    """Test that inOneDay sets extra_playing_time when a grant has also moved bedtime."""
+    pcs_response = pcs_with_bedtime(
+        pcs,
+        enabled=True,
+        start=time(6, 0),
+        end=time(21, 0),
+    )
+    pcs_response = pcs_with_extra_bedtime(pcs_response, time(21, 30))
+    pcs_response["ownedDevice"]["device"]["extraPlayingTime"]["inOneDay"] = {
+        "isInfinity": False,
+        "duration": 90,
+    }
+    mock_api.async_get_device_parental_control_setting.return_value = {"json": pcs_response}
+    await device.update()
+
+    assert device.extra_playing_time == 90
+    assert device.bedtime_alarm == time(hour=21, minute=30)
+
+
+async def test_parse_with_extra_playing_time_bedtime_and_in_one_day_infinity(
+    device: Device, mock_api: Api, pcs: dict
+):
+    """Test that an unlimited inOneDay grant wins over a moved bedtime."""
+    pcs_response = pcs_with_bedtime(
+        pcs,
+        enabled=True,
+        start=time(6, 0),
+        end=time(21, 0),
+    )
+    pcs_response = pcs_with_extra_bedtime(pcs_response, time(21, 30))
+    pcs_response["ownedDevice"]["device"]["extraPlayingTime"]["inOneDay"] = {
+        "isInfinity": True,
+        "duration": None,
+    }
+    mock_api.async_get_device_parental_control_setting.return_value = {"json": pcs_response}
+    await device.update()
+
+    assert device.extra_playing_time == -1
+    assert device.bedtime_alarm == time(hour=21, minute=30)
+
+
 async def test_parse_with_extra_playing_time_infinity(device: Device, mock_api: Api, pcs: dict):
     """Test that isInfinity is parsed into extra_playing_time as -1."""
     assert device.extra_playing_time is None
